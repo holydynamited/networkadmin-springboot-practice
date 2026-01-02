@@ -1,0 +1,28 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Delete Device</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<th:block th:include="/_menu"></th:block>
+
+<div class="container">
+    <h2 class="text-danger">Delete Device</h2>
+    <div class="alert alert-warning">
+        Увага! Пристрій буде видалено з БД назавжди.
+    </div>
+
+    <form th:action="@{/deleteDevice}" method="POST">
+        <div class="form-group">
+            <label>Device ID:</label>
+            <input type="number" name="id" class="form-control" placeholder="Enter ID" required/>
+        </div>
+        <button type="submit" class="btn btn-danger">Delete Permanently</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Routers List</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<th:block th:include="/_menu"></th:block>
+
+<div class="container">
+    <h2>Routers List</h2>
+    <table class="table table-striped table-bordered table-hover">
+        <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Price ($)</th>
+            <th>Ping (ms)</th>
+            <th>Ports</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${allRouters}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.brand}"></td>
+            <td th:text="${r.model}"></td>
+            <td th:text="${r.price}"></td>
+
+            <td th:text="${r.ping}" th:style="${r.ping > 100} ? 'color:red; font-weight:bold' : ''"></td>
+
+            <td th:text="${r.port}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

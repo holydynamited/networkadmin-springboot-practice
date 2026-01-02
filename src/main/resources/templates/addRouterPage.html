@@ -1,0 +1,42 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Routers List</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+</head>
+<body>
+<th:block th:include="/_menu"></th:block>
+<div class="container">
+    <h3>Add New Router</h3>
+    <form th:action="@{/addRouter}" th:object="${addRouterForm}" method="POST">
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label>Brand</label>
+                <input type="text" class="form-control" th:field="*{brand}" required/>
+            </div>
+            <div class="form-group col-md-6">
+                <label>Model</label>
+                <input type="text" class="form-control" th:field="*{model}" required/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Price</label>
+            <input type="number" step="0.1" class="form-control" th:field="*{price}" required/>
+        </div>
+        <div class="form-group">
+            <label>Ping (ms)</label>
+            <input type="number" class="form-control" th:field="*{ping}" required/>
+        </div>
+        <div class="form-group">
+            <label>Ports Qty</label>
+            <input type="number" class="form-control" th:field="*{port}" required/>
+        </div>
+        <button type="submit" class="btn btn-success">Save Router</button>
+    </form>
+</div>
+</body>
+</html>

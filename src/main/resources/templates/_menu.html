@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <a class="navbar-brand" href="/">Network Admin</a>
+
+    <div class="collapse navbar-collapse">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/routers}">List Routers</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/addRouter}">+ Add Router</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link text-warning" th:href="@{/badRouters}">Bad Routers (Filter)</a>
+            </li>
+
+            <li class="nav-item px-2"><span class="navbar-text">|</span></li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/switches}">List Switches</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/addSwitch}">+ Add Switch</a>
+            </li>
+
+            <li class="nav-item px-2"><span class="navbar-text">|</span></li>
+
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown">
+                    Tools
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" th:href="@{/updatePing}">Update Ping</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item text-danger" th:href="@{/deleteDevice}">Delete Device</a>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+</nav>
+</body>
+</html>
